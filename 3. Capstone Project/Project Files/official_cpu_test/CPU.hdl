@@ -1,0 +1,58 @@
+
+/**
+ * Hack CPU for the Nand2Tetris capstone.
+ */
+CHIP CPU {
+    IN inM[16], instruction[16], reset;
+    OUT outM[16], writeM, addressM[15], pc[15];
+
+    PARTS:
+    // Identify A-instruction and select A-register input.
+    Not(in=instruction[15], out=isAInstruction);
+    And(a=instruction[15], b=instruction[5], out=loadAFromC);
+    Or(a=isAInstruction, b=loadAFromC, out=loadA);
+
+    Mux16(a=aluOut, b=instruction, sel=isAInstruction, out=aInput);
+
+    // A and D registers.
+    ARegister(in=aInput, load=loadA, out=aRegister);
+    Mux16(a=aRegister, b=aRegister, sel=false, out[0..14]=addressM);
+
+    And(a=instruction[15], b=instruction[4], out=loadD);
+    DRegister(in=aluOut, load=loadD, out=dRegister);
+
+    // ALU input selection.
+    And(a=instruction[15], b=instruction[12], out=useMemoryInput);
+    Mux16(a=aRegister, b=inM, sel=useMemoryInput, out=aluY);
+
+    // ALU.
+    ALU(
+        x=dRegister, y=aluY,
+        zx=instruction[11], nx=instruction[10],
+        zy=instruction[9], ny=instruction[8],
+        f=instruction[7], no=instruction[6],
+        out=aluOut, zr=zr, ng=ng
+    );
+
+    // Expose ALU result as outM.
+    Or16(a=aluOut, b=aluOut, out=outM);
+
+    // Memory write control.
+    And(a=instruction[15], b=instruction[3], out=writeM);
+
+    // Jump condition decoding.
+    And(a=ng, b=instruction[2], out=jumpLT);
+    And(a=zr, b=instruction[1], out=jumpEQ);
+
+    Not(in=ng, out=notNegative);
+    Not(in=zr, out=notZero);
+    And(a=notNegative, b=notZero, out=positive);
+    And(a=positive, b=instruction[0], out=jumpGT);
+
+    Or(a=jumpLT, b=jumpEQ, out=jumpLEorEQ);
+    Or(a=jumpLEorEQ, b=jumpGT, out=jumpCondition);
+    And(a=instruction[15], b=jumpCondition, out=loadPC);
+
+    // Program counter.
+    PC(in=aRegister, load=loadPC, inc=true, reset=reset, out[0..14]=pc);
+}

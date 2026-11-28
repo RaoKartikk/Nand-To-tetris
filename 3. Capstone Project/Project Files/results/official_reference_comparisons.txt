@@ -1,0 +1,4 @@
+Add: MATCH (6 instructions; reference 6)
+Max: MATCH (16 instructions; reference 16)
+Rect: MATCH (25 instructions; reference 25)
+Pong: NOT RUN - official Pong.asm and its official reference .hack were not available in the workspace.

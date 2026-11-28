@@ -1,0 +1,18 @@
+Add: MATCH (6 instructions; reference 6)
+Max: MATCH (16 instructions; reference 16)
+Rect: MATCH (25 instructions; reference 25)
+Pong: NOT RUN - official Pong.asm and its official reference .hack were not available in the workspace.
+Add: PASS - RAM[0] = 5
+Max(3, 5): PASS - RAM[2] = 5
+Max(23456, 12345): PASS - RAM[2] = 23456
+Rect(height=4): PASS - four 16-pixel rows drawn at the top-left screen column
+NOTE: These are local instruction-level CPU model checks, not official simulator test results.
+
+Box assembled: 62 machine instructions
+Box instruction-level simulation: PASS
+  target_words: 60
+  filled_words: 60
+  cleared_words_after_release: 60
+  untouched_screen_words_checked: 8132
+  cycles: 20000
+NOTE: This simulation is not a substitute for the official CPU Emulator screenshot.

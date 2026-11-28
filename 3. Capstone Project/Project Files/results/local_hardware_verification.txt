@@ -1,0 +1,15 @@
+INDEPENDENT LOCAL HARDWARE BEHAVIORAL VERIFICATION
+NOT AN OFFICIAL NAND2TETRIS HARDWARE SIMULATOR / CPU EMULATOR RUN
+
+HDL source structure: PASS (17 checks)
+  Expected component wiring and control signals found in source.
+CPU behavior model: PASS (34 checks)
+  CPU vectors passed; all 21 jump-condition combinations passed; M write gating passed. Final vector state A=14, D=-1, PC=14.
+Memory map model: PASS (9 checks)
+  RAM low/high addresses, Screen endpoints, load gating, segment isolation and read-only Keyboard address passed.
+Computer programs model: PASS (4 checks)
+  Add writes 5 to RAM[0]; Max returns 5 and 23456 for its two inputs; Rect draws four 16-pixel rows at the top-left screen column.
+Box program model: PASS (4 checks)
+  60/60 target words filled, 60/60 cleared after key release, 8,132 off-target words preserved, 20,000 steps.
+
+Summary: 5/5 groups passed; 68 checks in total.

@@ -1,0 +1,5 @@
+Assembled: Box.asm
+Machine code: Box.hack
+Symbols: symbols.txt
+Instructions: 62; labels: 4; variables: 3
+Reproducibility check: packaged Box.hack matches a fresh assembler output byte-for-byte.

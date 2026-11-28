@@ -1,0 +1,36 @@
+{
+  "test_type": "Independent local behavioral verification",
+  "official_simulator_used": false,
+  "results": {
+    "HDL source structure": {
+      "status": "PASS",
+      "checks": 17,
+      "details": "Expected component wiring and control signals found in source."
+    },
+    "CPU behavior model": {
+      "status": "PASS",
+      "checks": 34,
+      "details": "CPU vectors passed; all 21 jump-condition combinations passed; M write gating passed. Final vector state A=14, D=-1, PC=14."
+    },
+    "Memory map model": {
+      "status": "PASS",
+      "checks": 9,
+      "details": "RAM low/high addresses, Screen endpoints, load gating, segment isolation and read-only Keyboard address passed."
+    },
+    "Computer programs model": {
+      "status": "PASS",
+      "checks": 4,
+      "details": "Add writes 5 to RAM[0]; Max returns 5 and 23456 for its two inputs; Rect draws four 16-pixel rows at the top-left screen column."
+    },
+    "Box program model": {
+      "status": "PASS",
+      "checks": 4,
+      "details": "60/60 target words filled, 60/60 cleared after key release, 8,132 off-target words preserved, 20,000 steps."
+    }
+  },
+  "summary": {
+    "passed_groups": 5,
+    "total_groups": 5,
+    "individual_checks": 68
+  }
+}

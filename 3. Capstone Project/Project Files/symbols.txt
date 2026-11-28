@@ -1,0 +1,32 @@
+# Hack assembler symbol table (K = 66; required feature: symbols.txt)
+# SYMBOL                 ADDRESS  TYPE
+LOOP                           0  LABEL
+R0                             0  PREDEFINED
+SP                             0  PREDEFINED
+LCL                            1  PREDEFINED
+R1                             1  PREDEFINED
+ARG                            2  PREDEFINED
+R2                             2  PREDEFINED
+R3                             3  PREDEFINED
+THIS                           3  PREDEFINED
+R4                             4  PREDEFINED
+THAT                           4  PREDEFINED
+R5                             5  PREDEFINED
+DRAW                           6  LABEL
+R6                             6  PREDEFINED
+R7                             7  PREDEFINED
+R8                             8  PREDEFINED
+R9                             9  PREDEFINED
+R10                           10  PREDEFINED
+R11                           11  PREDEFINED
+R12                           12  PREDEFINED
+R13                           13  PREDEFINED
+R14                           14  PREDEFINED
+R15                           15  PREDEFINED
+SCREEN_PTR                    16  VARIABLE
+ROWS_LEFT                     17  VARIABLE
+FILL_VALUE                    18  VARIABLE
+CLEAR                         19  LABEL
+RENDER_ROWS                   31  LABEL
+SCREEN                     16384  PREDEFINED
+KBD                        24576  PREDEFINED

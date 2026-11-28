@@ -1,0 +1,4 @@
+Add: PASS - RAM[0] = 5
+Max(3, 5): PASS - RAM[2] = 5
+Max(23456, 12345): PASS - RAM[2] = 23456
+Rect(height=4): PASS - four 16-pixel rows drawn at the top-left screen column

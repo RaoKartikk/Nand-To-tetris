@@ -1,0 +1,117 @@
+FULL LOCAL VERIFICATION RUN
+Date: 2026-11-18
+Classification: local software/model evidence only; not official Nand2Tetris simulator evidence
+
+[Assembler unit tests]
+COMMAND: /opt/pyvenv/bin/python -m unittest discover -s tests -v
+test_a_constant_range (test_assembler.AssemblerTests.test_a_constant_range) ... ok
+test_a_instruction (test_assembler.AssemblerTests.test_a_instruction) ... ok
+test_c_instruction (test_assembler.AssemblerTests.test_c_instruction) ... ok
+test_duplicate_label_is_rejected_with_line_number (test_assembler.AssemblerTests.test_duplicate_label_is_rejected_with_line_number) ... ok
+test_included_smoke_programs_assemble (test_assembler.AssemblerTests.test_included_smoke_programs_assemble) ... ok
+test_inline_comments_and_blank_lines (test_assembler.AssemblerTests.test_inline_comments_and_blank_lines) ... ok
+test_invalid_instruction_has_clear_line_number (test_assembler.AssemblerTests.test_invalid_instruction_has_clear_line_number) ... ok
+test_label_address_uses_instruction_count (test_assembler.AssemblerTests.test_label_address_uses_instruction_count) ... ok
+test_output_files_and_symbol_table (test_assembler.AssemblerTests.test_output_files_and_symbol_table) ... ok
+test_variables_start_at_16_and_reuse_address (test_assembler.AssemblerTests.test_variables_start_at_16_and_reuse_address) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
+EXIT CODE: 0
+
+[Project 06 source / Project 05 binary references]
+COMMAND: /opt/pyvenv/bin/python verify_reference_programs.py
+Add: MATCH (6 instructions; reference 6)
+Max: MATCH (16 instructions; reference 16)
+Rect: MATCH (25 instructions; reference 25)
+Pong: NOT RUN - official Pong.asm and its official reference .hack were not available in the workspace.
+EXIT CODE: 0
+
+[Assembler, sample-program and Box model checks]
+COMMAND: /opt/pyvenv/bin/python run_checks.py
+Add: MATCH (6 instructions; reference 6)
+Max: MATCH (16 instructions; reference 16)
+Rect: MATCH (25 instructions; reference 25)
+Pong: NOT RUN - official Pong.asm and its official reference .hack were not available in the workspace.
+Add: PASS - RAM[0] = 5
+Max(3, 5): PASS - RAM[2] = 5
+Max(23456, 12345): PASS - RAM[2] = 23456
+Rect(height=4): PASS - four 16-pixel rows drawn at the top-left screen column
+NOTE: These are local instruction-level CPU model checks, not official simulator test results.
+
+Box assembled: 62 machine instructions
+Box instruction-level simulation: PASS
+  target_words: 60
+  filled_words: 60
+  cleared_words_after_release: 60
+  untouched_screen_words_checked: 8132
+  cycles: 20000
+NOTE: This simulation is not a substitute for the official CPU Emulator screenshot.
+test_a_constant_range (test_assembler.AssemblerTests.test_a_constant_range) ... ok
+test_a_instruction (test_assembler.AssemblerTests.test_a_instruction) ... ok
+test_c_instruction (test_assembler.AssemblerTests.test_c_instruction) ... ok
+test_duplicate_label_is_rejected_with_line_number (test_assembler.AssemblerTests.test_duplicate_label_is_rejected_with_line_number) ... ok
+test_included_smoke_programs_assemble (test_assembler.AssemblerTests.test_included_smoke_programs_assemble) ... ok
+test_inline_comments_and_blank_lines (test_assembler.AssemblerTests.test_inline_comments_and_blank_lines) ... ok
+test_invalid_instruction_has_clear_line_number (test_assembler.AssemblerTests.test_invalid_instruction_has_clear_line_number) ... ok
+test_label_address_uses_instruction_count (test_assembler.AssemblerTests.test_label_address_uses_instruction_count) ... ok
+test_output_files_and_symbol_table (test_assembler.AssemblerTests.test_output_files_and_symbol_table) ... ok
+test_variables_start_at_16_and_reuse_address (test_assembler.AssemblerTests.test_variables_start_at_16_and_reuse_address) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
+EXIT CODE: 0
+
+[Independent local CPU, Memory and Computer behavior]
+COMMAND: /opt/pyvenv/bin/python verify_local_hardware.py
+INDEPENDENT LOCAL HARDWARE BEHAVIORAL VERIFICATION
+NOT AN OFFICIAL NAND2TETRIS HARDWARE SIMULATOR / CPU EMULATOR RUN
+
+HDL source structure: PASS (17 checks)
+  Expected component wiring and control signals found in source.
+CPU behavior model: PASS (34 checks)
+  CPU vectors passed; all 21 jump-condition combinations passed; M write gating passed. Final vector state A=14, D=-1, PC=14.
+Memory map model: PASS (9 checks)
+  RAM low/high addresses, Screen endpoints, load gating, segment isolation and read-only Keyboard address passed.
+Computer programs model: PASS (4 checks)
+  Add writes 5 to RAM[0]; Max returns 5 and 23456 for its two inputs; Rect draws four 16-pixel rows at the top-left screen column.
+Box program model: PASS (4 checks)
+  60/60 target words filled, 60/60 cleared after key release, 8,132 off-target words preserved, 20,000 steps.
+
+Summary: 5/5 groups passed; 68 checks in total.
+EXIT CODE: 0
+
+[Regenerate Box.hack and symbols.txt]
+COMMAND: /opt/pyvenv/bin/python assembler.py Box.asm
+Assembled: Box.asm
+Machine code: /mnt/data/capstone_completion/capstone/Box.hack
+Symbols: /mnt/data/capstone_completion/capstone/symbols.txt
+Instructions: 62; labels: 4; variables: 3
+EXIT CODE: 0
+
+[Deterministic artifact check]
+Box.hack SHA-256: d7a069747e568b9b680970ddcfcda0b63fcfb25510ed4379ba7deaad318bff31
+
+[Local evidence image capture]
+Created local evidence:
+ - screenshots/local_evidence/Box_Key_Pressed_Local.png (36,172 bytes)
+ - screenshots/local_evidence/Box_Key_Released_Local.png (34,832 bytes)
+ - screenshots/local_evidence/Box_Key_State_Comparison_Local.png (19,704 bytes)
+ - screenshots/local_evidence/Local_Assembler_Verification.png (38,435 bytes)
+ - screenshots/local_evidence/Local_CPU_Verification.png (68,489 bytes)
+ - screenshots/local_evidence/Local_Computer_Programs.png (67,517 bytes)
+ - screenshots/local_evidence/Local_Hardware_Evidence_Compact.png (39,872 bytes)
+ - screenshots/local_evidence/Local_Memory_Verification.png (70,122 bytes)
+ - screenshots/local_evidence/Local_Verification_Summary.png (69,680 bytes)
+
+EXIT CODE: 0
+
+OFFICIAL CHECKS STILL OPEN
+- CPU.tst, Memory.tst, ComputerAdd.tst, ComputerMax.tst, ComputerRect.tst: not run in official Hardware Simulator.
+- Pong: official Pong.asm / official assembler output pair not available in this workspace; comparison not run.
+- Box.hack: local HackMachine states captured; official CPU Emulator interaction screenshot not captured.
+

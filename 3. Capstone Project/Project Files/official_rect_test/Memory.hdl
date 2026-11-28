@@ -1,0 +1,24 @@
+/**
+ * Hack memory map:
+ * 0..16383   RAM16K
+ * 16384..24575 Screen
+ * 24576      Keyboard (read-only)
+ * Uses the built-in RAM16K, Screen and Keyboard chips.
+ */
+CHIP Memory {
+    IN in[16], load, address[15];
+    OUT out[16];
+
+    PARTS:
+    // Address bit 14 selects RAM or the screen/keyboard region.
+    DMux(in=load, sel=address[14], a=loadRAM, b=loadScreenOrKeyboard);
+    // Within the mapped I/O region, bit 13 selects Screen or Keyboard.
+    DMux(in=loadScreenOrKeyboard, sel=address[13], a=loadScreen, b=loadKeyboard);
+
+    RAM16K(in=in, load=loadRAM, address=address[0..13], out=ramOut);
+    Screen(in=in, load=loadScreen, address=address[0..12], out=screenOut);
+    Keyboard(out=keyboardOut);
+
+    Mux16(a=screenOut, b=keyboardOut, sel=address[13], out=ioOut);
+    Mux16(a=ramOut, b=ioOut, sel=address[14], out=out);
+}
